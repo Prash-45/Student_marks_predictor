@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📚 Student Performance Predictor</h1>
+    <p class="subtitle">Predict Math Score using Machine Learning</p>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select name="gender">
+                <option>female</option>
+                <option>male</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Race/Ethnicity</label>
+            <select name="race">
+                <option>group A</option>
+                <option>group B</option>
+                <option>group C</option>
+                <option>group D</option>
+                <option>group E</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Parental Education</label>
+            <input type="text" name="parent_education">
+        </div>
+
+        <div class="form-group">
+            <label>Lunch</label>
+            <select name="lunch">
+                <option>standard</option>
+                <option>free/reduced</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Test Preparation Course</label>
+            <select name="test_prep">
+                <option>completed</option>
+                <option>none</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Reading Score</label>
+                <input type="number" name="reading_score">
+            </div>
+
+            <div class="form-group">
+                <label>Writing Score</label>
+                <input type="number" name="writing_score">
+            </div>
+        </div>
+
+        <button type="submit">Predict Score</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        Predicted Math Score
+        <h2>{{ prediction }}</h2>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
